@@ -1,0 +1,35 @@
+name: Gerar APK
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Descompactar o zip (se foi enviado)
+        run: if [ -f evolua.zip ]; then unzip -oq evolua.zip; fi
+
+      - name: Instalar SDK Android 29
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-29" "build-tools;29.0.2" > /dev/null
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Compilar com Gradle 6.1.1
+        run: |
+          curl -fsSLo /tmp/gradle.zip https://services.gradle.org/distributions/gradle-6.1.1-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          cd "$(dirname "$(find . -name settings.gradle | head -n 1)")"
+          /tmp/gradle-6.1.1/bin/gradle assembleDebug --stacktrace
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: evolua-apk
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
+          
