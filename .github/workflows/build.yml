@@ -1,3 +1,4 @@
+
 name: Gerar APK
 
 on:
@@ -11,10 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Java 17 para instalar o Android SDK
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '17'
 
       - name: Extrair projeto atualizado
         run: |
@@ -25,6 +27,12 @@ jobs:
       - name: Instalar SDK Android
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-29" "build-tools;29.0.2"
+
+      # Java 8 para compilar o projeto antigo
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '8'
 
       - name: Compilar projeto Evolua
         run: |
