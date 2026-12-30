@@ -23,9 +23,9 @@ jobs:
           test -f evolua/settings.gradle
           test -f evolua/app/build.gradle
 
-      - name: Instalar SDK Android
+            - name: Instalar SDK Android
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-29" "build-tools;29.0.2" > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-29" "build-tools;29.0.2"
 
       - name: Compilar projeto Evolua
         run: |
